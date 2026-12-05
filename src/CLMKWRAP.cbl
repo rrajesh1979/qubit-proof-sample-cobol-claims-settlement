@@ -55,7 +55,7 @@
            END-IF
 
            MOVE LENGTH OF WS-WRAPPED-KEY TO WS-WRAPPED-LEN
-           CALL 'CSNDPKE' USING WS-RC WS-RSN WS-EXIT-LEN WS-EXIT-DATA
+           CALL 'QPPKE'   USING WS-RC WS-RSN WS-EXIT-LEN WS-EXIT-DATA
                                 WS-RULE-COUNT WS-RULE-ARRAY
                                 WS-FILE-KEY-LEN WS-FILE-KEY
                                 WS-SYM-KEY-LEN WS-SYM-KEY

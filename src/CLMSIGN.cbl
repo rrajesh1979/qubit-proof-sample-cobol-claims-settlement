@@ -82,7 +82,7 @@
            END-IF
 
            MOVE LENGTH OF WS-SIGNATURE TO WS-SIG-LEN
-           CALL 'CSNDDSG' USING WS-RC WS-RSN WS-EXIT-LEN WS-EXIT-DATA
+           CALL 'QPDSG'   USING WS-RC WS-RSN WS-EXIT-LEN WS-EXIT-DATA
                                 WS-RULE-COUNT WS-RULE-ARRAY
                                 WS-SIGN-KEY-LEN WS-SIGN-KEY
                                 WS-HASH-LEN WS-DIGEST-INFO
