@@ -79,7 +79,7 @@
            MOVE KEY-REC-LEN TO WS-WRAPPED-LEN
            MOVE KEY-REC-DATA TO WS-WRAPPED-KEY
            MOVE LENGTH OF WS-FILE-KEY TO WS-FILE-KEY-LEN
-           CALL 'CSNDPKD' USING WS-RC WS-RSN WS-EXIT-LEN WS-EXIT-DATA
+           CALL 'QPPKD'   USING WS-RC WS-RSN WS-EXIT-LEN WS-EXIT-DATA
                                 WS-PKD-COUNT WS-PKD-RULES
                                 WS-WRAPPED-LEN WS-WRAPPED-KEY
                                 WS-NO-SYM-LEN WS-NO-SYM
@@ -119,7 +119,7 @@
            CLOSE SIG-FILE
            MOVE SIG-REC-LEN TO WS-SIG-LEN
            MOVE SIG-REC-DATA TO WS-SIGNATURE
-           CALL 'CSNDDSV' USING WS-RC WS-RSN WS-EXIT-LEN WS-EXIT-DATA
+           CALL 'QPDSV'   USING WS-RC WS-RSN WS-EXIT-LEN WS-EXIT-DATA
                                 WS-DSV-COUNT WS-DSV-RULES
                                 WS-VERIFY-KEY-LEN WS-VERIFY-KEY
                                 WS-HASH-LEN WS-DIGEST-INFO
