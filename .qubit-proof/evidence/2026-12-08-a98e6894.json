@@ -1,0 +1,207 @@
+{
+  "schema": "qubit-proof/evidence@1",
+  "id": "a98e6894-6d70-43fa-a03a-995ed846921b",
+  "title": "Move 4 findings to post-quantum cryptography",
+  "kind": "rule",
+  "createdAt": "2026-12-08T21:51:37.090Z",
+  "version": "0.1.0",
+  "fixes": [
+    {
+      "title": "Wrap keys with RSA + ML-KEM through ICSF",
+      "path": "src/CLMKWRAP.cbl",
+      "line": 58,
+      "passed": 19,
+      "total": 19
+    },
+    {
+      "title": "Wrap keys with RSA + ML-KEM through ICSF",
+      "path": "src/CLMRECV.cbl",
+      "line": 82,
+      "passed": 9,
+      "total": 9
+    },
+    {
+      "title": "Add ML-DSA to ICSF signatures",
+      "path": "src/CLMRECV.cbl",
+      "line": 122,
+      "passed": 14,
+      "total": 14
+    },
+    {
+      "title": "Add ML-DSA to ICSF signatures",
+      "path": "src/CLMSIGN.cbl",
+      "line": 85,
+      "passed": 10,
+      "total": 10
+    }
+  ],
+  "resolves": [
+    {
+      "ruleId": "cobol-icsf-key-transport",
+      "title": "RSA key transport through ICSF (CSNDPKE / CSNDPKD)",
+      "algorithm": "RSA",
+      "family": "encryption",
+      "severity": "critical",
+      "target": "Hybrid RSA + ML-KEM key transport through ICSF (qubit-proof QPPKE / QPPKD wrappers)",
+      "path": "src/CLMKWRAP.cbl",
+      "line": 58
+    },
+    {
+      "ruleId": "cobol-icsf-key-transport",
+      "title": "RSA key transport through ICSF (CSNDPKE / CSNDPKD)",
+      "algorithm": "RSA",
+      "family": "encryption",
+      "severity": "critical",
+      "target": "Hybrid RSA + ML-KEM key transport through ICSF (qubit-proof QPPKE / QPPKD wrappers)",
+      "path": "src/CLMRECV.cbl",
+      "line": 82
+    },
+    {
+      "ruleId": "cobol-icsf-signature",
+      "title": "RSA or ECDSA signature through ICSF (CSNDDSG / CSNDDSV)",
+      "algorithm": "RSA/ECDSA",
+      "family": "signature",
+      "severity": "medium",
+      "target": "ML-DSA through ICSF, alongside the current signature during rollout (qubit-proof QPDSG / QPDSV wrappers)",
+      "path": "src/CLMRECV.cbl",
+      "line": 122
+    },
+    {
+      "ruleId": "cobol-icsf-signature",
+      "title": "RSA or ECDSA signature through ICSF (CSNDDSG / CSNDDSV)",
+      "algorithm": "RSA/ECDSA",
+      "family": "signature",
+      "severity": "medium",
+      "target": "ML-DSA through ICSF, alongside the current signature during rollout (qubit-proof QPDSG / QPDSV wrappers)",
+      "path": "src/CLMSIGN.cbl",
+      "line": 85
+    }
+  ],
+  "proof": {
+    "passed": true,
+    "checks": [
+      {
+        "id": "f34bca14-2cf4-48bb-a0c7-0d797197c718",
+        "label": "Wrap keys with RSA + ML-KEM through ICSF (src/CLMKWRAP.cbl:58): 19 of 19 checks passed",
+        "status": "pass"
+      },
+      {
+        "id": "c8101956-685d-4a5a-9008-a01805a3b854",
+        "label": "Wrap keys with RSA + ML-KEM through ICSF (src/CLMRECV.cbl:82): 9 of 9 checks passed",
+        "status": "pass"
+      },
+      {
+        "id": "32df0fa7-442d-418d-af9b-a158b17af41f",
+        "label": "Add ML-DSA to ICSF signatures (src/CLMRECV.cbl:122): 14 of 14 checks passed",
+        "status": "pass"
+      },
+      {
+        "id": "81a7b24e-9a41-4c80-99f5-a685d9aefe70",
+        "label": "Add ML-DSA to ICSF signatures (src/CLMSIGN.cbl:85): 10 of 10 checks passed",
+        "status": "pass"
+      },
+      {
+        "id": "combined-syntax",
+        "label": "The combined patch parses: 0 changed files checked in final form",
+        "status": "pass"
+      },
+      {
+        "id": "combined-rescan",
+        "label": "Rescanning the combined patch finds none of the fixed call sites",
+        "status": "pass"
+      }
+    ]
+  },
+  "rollback": "KEY_WRAP_MODE=rsa, PQ_SIGN_MODE=classical",
+  "files": [
+    {
+      "path": "src/CLMKWRAP.cbl",
+      "added": false,
+      "sha256": "198485d738ac1cfd92f70d03d869d6a24bddee5ba669ac7dc8076e34e1385f37"
+    },
+    {
+      "path": "src/CLMRECV.cbl",
+      "added": false,
+      "sha256": "467c0fd1e8e2c3b92c54701f9ada371cbd76b260aef5b1954ef06f114473791d"
+    },
+    {
+      "path": "src/CLMSIGN.cbl",
+      "added": false,
+      "sha256": "e30d2788fe02c22441e3e807b01c06f9d6a5857d8fa1031b00fb8ba079f8ca86"
+    },
+    {
+      "path": "src/QPPKE.cbl",
+      "added": true,
+      "sha256": "a44f28efb512f6fabc853886fcd9528e3d5d20855f6749f638cc860a6718c946"
+    },
+    {
+      "path": "src/QPPKD.cbl",
+      "added": true,
+      "sha256": "f76e32460d2b6eb53a95e96db5cb64e25b6a466d2f6633d2291f0de3b49da250"
+    },
+    {
+      "path": "src/QPCFG.cbl",
+      "added": true,
+      "sha256": "7dcea0f375461b136f5b6f2022c962e365cbf7ae90457feb47f86cfbdde32aa1"
+    },
+    {
+      "path": "src/QPKDF.cbl",
+      "added": true,
+      "sha256": "6f0a9e749f0d3d07ecd036d271eb3748e2f2beaec6391c1beb780637817abeb5"
+    },
+    {
+      "path": "src/QPDSG.cbl",
+      "added": true,
+      "sha256": "0bc62f0692824fababcb82c2847c6abf8386dc67bd7cc03e5d1e77c753b21d00"
+    },
+    {
+      "path": "src/QPDSV.cbl",
+      "added": true,
+      "sha256": "7a5ce813ccbde9259aaa013e7f6bf249b9736d1a8405acb7a0e7e0971f567756"
+    }
+  ],
+  "helpers": [
+    {
+      "id": "cobol-dsg",
+      "path": "helpers/cobol/src/QPDSG.cbl",
+      "sha256": "0bc62f0692824fababcb82c2847c6abf8386dc67bd7cc03e5d1e77c753b21d00",
+      "toolchain": "GnuCOBOL 3.2.0, Apple clang version 21.0.0; ICSF and LE simulated by test/icsfstub.c",
+      "certifiedAt": "2026-12-05"
+    },
+    {
+      "id": "cobol-dsv",
+      "path": "helpers/cobol/src/QPDSV.cbl",
+      "sha256": "7a5ce813ccbde9259aaa013e7f6bf249b9736d1a8405acb7a0e7e0971f567756",
+      "toolchain": "GnuCOBOL 3.2.0, Apple clang version 21.0.0; ICSF and LE simulated by test/icsfstub.c",
+      "certifiedAt": "2026-12-05"
+    },
+    {
+      "id": "cobol-pke",
+      "path": "helpers/cobol/src/QPPKE.cbl",
+      "sha256": "a44f28efb512f6fabc853886fcd9528e3d5d20855f6749f638cc860a6718c946",
+      "toolchain": "GnuCOBOL 3.2.0, Apple clang version 21.0.0; ICSF and LE simulated by test/icsfstub.c",
+      "certifiedAt": "2026-12-05"
+    },
+    {
+      "id": "cobol-pkd",
+      "path": "helpers/cobol/src/QPPKD.cbl",
+      "sha256": "f76e32460d2b6eb53a95e96db5cb64e25b6a466d2f6633d2291f0de3b49da250",
+      "toolchain": "GnuCOBOL 3.2.0, Apple clang version 21.0.0; ICSF and LE simulated by test/icsfstub.c",
+      "certifiedAt": "2026-12-05"
+    },
+    {
+      "id": "cobol-cfg",
+      "path": "helpers/cobol/src/QPCFG.cbl",
+      "sha256": "7dcea0f375461b136f5b6f2022c962e365cbf7ae90457feb47f86cfbdde32aa1",
+      "toolchain": "GnuCOBOL 3.2.0, Apple clang version 21.0.0; ICSF and LE simulated by test/icsfstub.c",
+      "certifiedAt": "2026-12-05"
+    },
+    {
+      "id": "cobol-kdf",
+      "path": "helpers/cobol/src/QPKDF.cbl",
+      "sha256": "6f0a9e749f0d3d07ecd036d271eb3748e2f2beaec6391c1beb780637817abeb5",
+      "toolchain": "GnuCOBOL 3.2.0, Apple clang version 21.0.0; ICSF and LE simulated by test/icsfstub.c",
+      "certifiedAt": "2026-12-05"
+    }
+  ]
+}
